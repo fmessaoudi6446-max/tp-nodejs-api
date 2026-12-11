@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Posts</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        #posts {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .post {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px #ccc;
+        }
+
+        .post h3 {
+            color: #2563eb;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Gestion des publications</h1>
+
+    <button onclick="getPosts()">Afficher les publications</button>
+
+    <div id="posts"></div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api/posts';
+
+        async function getPosts() {
+            const container = document.getElementById('posts');
+
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error('Erreur lors de la récupération');
+                }
+
+                const posts = await response.json();
+
+                container.innerHTML = '';
+
+                posts.forEach(post => {
+                    const div = document.createElement('div');
+                    div.className = 'post';
+
+                    const title = document.createElement('h3');
+                    title.textContent = post.title;
+
+                    const body = document.createElement('p');
+                    body.textContent = post.body;
+
+                    const id = document.createElement('small');
+                    id.textContent = 'Post ID : ' + post.id;
+
+                    div.appendChild(title);
+                    div.appendChild(body);
+                    div.appendChild(id);
+
+                    container.appendChild(div);
+                });
+
+            } catch (error) {
+                container.textContent = 'Erreur : ' + error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
